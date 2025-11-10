@@ -1,0 +1,218 @@
+/*reset e tokens*/
+  *{ 
+    box-sizing:border-box;
+  }
+  html,body{
+    margin:0px;
+    padding:0px;
+  }
+  body{
+    background-color:blue;
+  }
+  
+  :root{
+    --bg: #0b0d12;
+    --stroke:#1f2838;
+    --img-radius: 30px;
+  }
+  /*utilities*/
+   .box{
+     width: min(1120px,70vw);
+     margin: 0px auto;
+     
+   }
+   
+   a{
+     color: inherit;
+     text-decoration: none;
+   }
+   img{
+        display: block;
+        width:100%;
+        height:auto;
+        border-top-right-radius: 30px;
+        border-bottom-left-radius: 30px;
+      }
+      
+      .tag{
+        position: absolute;
+        top:12px;
+        left: 12px;
+        padding: 6px 10px;
+        font-size: 12px;
+        background-color: blue;
+        color: white;
+        border-radius: 8px;
+      }
+   /*header*/
+   .site-header{
+     position: sticky;
+     top:0;
+     z-index:50;
+     background-color: rgba(0,0,0, 0.85);
+     backdrop-filter: blur(8px);
+     border-bottom-style: solid;
+     border-botton-width: 1px;
+     border-bottom-color:var(--stroke);
+   }
+   
+   .header-wrap{
+     display:flex;
+     align-items:center;
+     justify-content:space-between;
+     padding:14px 0px;
+     gap: 14px;
+   }
+   .logo{ 
+     font-size:22px;
+     font-weight:800;
+     letter-spacing:0.5px;
+     display:inline-flex;
+     align-itens:center;
+     gap:6px;
+   }
+   
+   .logo span{
+     color:blue;
+   }
+   .logo strong{
+     color:white;
+   }
+   
+   .main-nav ul{
+     display:flex;
+     gap:20px;
+     list-style-type: none;
+     padding:0px;
+     margin:0;
+   }
+   
+   .main-nav a {
+     color:white;
+     text-decoration-line:none;
+     }
+    .main-nav a:hover{
+       color:lightgray;
+       
+     }
+     
+     /*hamburger*/
+      .nav-toggle{
+        display:none;
+      }
+        
+      .hamburger{
+        display:none;
+        cursor:pointer;
+        width:32px;
+        height:28px;
+        position:relative;
+        
+      }
+      
+      .hamburger span{
+        position: absolute;
+        left:0;
+        right:0;
+        height: 3px;
+        background-color:white;
+        border-radius: 4px;
+        transition-property: all;
+        transition-duration:0.2s;
+        transition-timing-function: ease;
+        transition-delay: 0s;
+      }
+      
+      .hamburger span:nth-child(1){
+        top:4px;
+      }
+        
+      .hamburger span:nth-child(2){
+        top:14px;
+      } 
+      
+      .hamburger span:nth-child(3){
+        top:24px;
+      }
+      .nav-toggle:checked + .hamburger span:nth-child(1){
+        transform: translateY(10px) rotate(45deg);
+      }
+      .nav-toggle:checked + .hamburger span:nth-child(2){
+        opacity:0;
+      }
+      .nav-toggle:checked + .hamburger span:nth-child(3){
+        transform: translateY(-10px) rotate(-45deg);
+      }
+      
+      @media (max-width:700px){
+        .hamburger{
+          display:inline-block;
+        }
+        .main-nav{
+          position:absolute;
+          top:58px;
+          right:0;
+          bottom:auto;
+          left:0;
+          background-color:rgba(10,10,10,0.85);
+          display:none;
+        }
+        .main-nav ul{
+          flex-direction:column;
+          padding:14px;
+          gap:10px;
+          align-items:center;
+        }
+        .nav-toggle:checked ~ .main-nav{
+          display:block;
+        }
+      }
+      
+      .ticker{
+        overflow-x: hidden;
+        overflow-y: hidden;
+        display:flex;
+        gap: 32px;
+        white-space: nowrap;
+        align-items: center;
+  
+      }
+      .ticker-label{
+        font-weight: 900;
+      }
+      /*--Destaques--*/
+      .destaques{
+        padding: 24px 0px;
+      }
+      .destaques-grid{
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+      }
+      .destaques-main{
+        position:relative;
+      }
+      .destaques-main h2{
+        font-size:clamp(22px, 2.2vw, 30px);
+        margin:12px;
+      }
+      
+      .destaque-side{
+        position: relative;
+      }
+      
+      .destaques-side-grid{
+        
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      @media (max-width: 700px){
+        .destaques-grid{
+          grid-template-columns: 1fr;
+        }
+        .destaques-side-grid{
+          flex-direction: column;
+        }
+      }
+      
